@@ -1,6 +1,7 @@
 import pygame
-from constantes import TAMANHO_CELULA, COR_AMARELO, LINHAS, COLUNAS, LABIRINTO
+from constantes import COR_AMARELO
 from utilitario import eh_parede
+
 
 class Pacman:
     """Representa o jogador. Guarda a posição e sabe se mover no labirinto"""
@@ -11,26 +12,23 @@ class Pacman:
     def posicao(self):
         return (self.linha, self.coluna)
 
-    def desenhar(self, tela):
-        centro_x = self.coluna * TAMANHO_CELULA + TAMANHO_CELULA // 2
-        centro_y = self.linha * TAMANHO_CELULA + TAMANHO_CELULA // 2
-        pygame.draw.circle(tela, COR_AMARELO, (centro_x, centro_y), TAMANHO_CELULA // 4)
+    def desenhar(self, tela, tamanho_celula):
+        centro_x = self.coluna * tamanho_celula + tamanho_celula // 2
+        centro_y = self.linha * tamanho_celula + tamanho_celula // 2
+        pygame.draw.circle(tela, COR_AMARELO, (centro_x, centro_y), tamanho_celula // 4)
 
-
-    def mover(self, direcao):
+    def mover(self, direcao, labirinto):
         delta = {
-            "cima": (0, -1),
-            "baixo": (0, 1),
-            "esquerda": (-1, 0),
-            "direita": (1, 0)
+            "cima": (-1, 0),
+            "baixo": (1, 0),
+            "esquerda": (0, -1),
+            "direita": (0, 1)
         }
 
-        d_coluna, d_linha = delta[direcao]
+        d_linha, d_coluna = delta[direcao]
         nova_linha = self.linha + d_linha
         nova_coluna = self.coluna + d_coluna
 
-        if not eh_parede(nova_linha, nova_coluna):
+        if not eh_parede(labirinto, nova_linha, nova_coluna):
             self.linha = nova_linha
-            self.coluna = nova_coluna 
-
-    
+            self.coluna = nova_coluna

@@ -1,7 +1,4 @@
-from constantes import COLUNAS, LABIRINTO, LINHAS
-
-
-def eh_parede(linha, coluna):
-    if 0 <= linha < LINHAS and 0 <= coluna < COLUNAS:
-        return LABIRINTO[linha][coluna] == 1
+def eh_parede(labirinto, linha, coluna):
+    if 0 <= linha < len(labirinto) and 0 <= coluna < len(labirinto[0]):
+        return labirinto[linha][coluna] == 1
     return True
